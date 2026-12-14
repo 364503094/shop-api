@@ -1,0 +1,11 @@
+server:
+  port: 9000
+  shutdown: graceful
+
+spring:
+  application:
+    name: shop-api
+
+logging:
+  level:
+    com.tigerkinchiu.shop: DEBUG

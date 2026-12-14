@@ -9,3 +9,5 @@ spring:
 logging:
   level:
     com.tigerkinchiu.shop: DEBUG
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%X{traceId:-}] %logger{36} - %msg%n"

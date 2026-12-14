@@ -6,8 +6,31 @@ spring:
   application:
     name: shop-api
 
+  datasource:
+    # sslmode=require 是必须的：CNPG 的 pg_hba 只放行 hostssl
+    url: jdbc:postgresql://${DB_HOST:192.168.158.10}:${DB_PORT:5433}/${DB_NAME:shop_db}?sslmode=require&ApplicationName=shop-api
+    username: ${DB_USER:shop_app}
+    password: '${DB_PASSWORD:ShopApi2026!}'
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 10000
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none      # 表结构归 Flyway 管，Hibernate 只读
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC
+    show-sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+
 logging:
   level:
-    com.tigerkinchiu.shop: DEBUG
+    com.tigerkinchiu.shop_api: DEBUG
   pattern:
     console: "%d{HH:mm:ss.SSS} %-5level [%X{traceId:-}] %logger{36} - %msg%n"

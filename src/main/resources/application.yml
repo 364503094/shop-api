@@ -7,22 +7,25 @@ spring:
     name: shop-api
 
   datasource:
-    # sslmode=require 是必须的：CNPG 的 pg_hba 只放行 hostssl
-    url: jdbc:postgresql://${DB_HOST:192.168.158.10}:${DB_PORT:5433}/${DB_NAME:shop_db}?sslmode=require&ApplicationName=shop-api
+    url: jdbc:postgresql://${DB_HOST:pg-demo-rw.pg-demo.svc.cluster.local}:${DB_PORT:5432}/${DB_NAME:shop_db}?sslmode=require&ApplicationName=shop-api
     username: ${DB_USER:shop_app}
-    password: '${DB_PASSWORD:ShopApi2026!}'
+    password: ${DB_PASSWORD}
     hikari:
+      pool-name: shop-api-pool
       maximum-pool-size: 10
-      connection-timeout: 10000
+      minimum-idle: 2
+      connection-timeout: 5000
+      validation-timeout: 3000
+      max-lifetime: 1740000        # 29 分钟，必须小于隧道/NAT 的空闲断连时间
+      keepalive-time: 300000
 
   jpa:
     open-in-view: false
     hibernate:
-      ddl-auto: none      # 表结构归 Flyway 管，Hibernate 只读
+      ddl-auto: none               # 表结构归 Flyway 管，Hibernate 只读
     properties:
-      hibernate:
-        jdbc.time_zone: UTC
-    show-sql: true
+      hibernate.jdbc.time_zone: UTC
+    show-sql: false
 
   flyway:
     enabled: true
@@ -32,5 +35,6 @@ spring:
 logging:
   level:
     com.tigerkinchiu.shop_api: DEBUG
+    org.hibernate.SQL: DEBUG       # 需要看 SQL 时用它，别用 show-sql
   pattern:
     console: "%d{HH:mm:ss.SSS} %-5level [%X{traceId:-}] %logger{36} - %msg%n"

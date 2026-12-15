@@ -38,3 +38,20 @@ logging:
     org.hibernate.SQL: DEBUG       # 需要看 SQL 时用它，别用 show-sql
   pattern:
     console: "%d{HH:mm:ss.SSS} %-5level [%X{traceId:-}] %logger{36} - %msg%n"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when-authorized   # 想看 components.db 状态；生产别用 always，会暴露连接串
+    group:
+        readiness:
+          include: readinessState,db
+  health:
+    mail:
+      enabled: false      # 别让 Mailpit 挂了影响 readiness

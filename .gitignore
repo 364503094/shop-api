@@ -34,3 +34,5 @@ build/
 .env
 .env.*
 *.local.env
+# 镜像导出包不进 Git
+*.tar
